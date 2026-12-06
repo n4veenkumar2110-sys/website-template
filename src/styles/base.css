@@ -1,0 +1,266 @@
+/* ==========================================================================
+   ATELIER Studio Base Styles — Crisp Variable Fonts, GPU Layers & Scrollbar
+   ========================================================================== */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  color-scheme: light;
+  -webkit-text-size-adjust: 100%;
+  scroll-behavior: smooth;
+  scrollbar-width: thin;
+  scrollbar-color: var(--rule-strong) transparent;
+}
+
+section[id],
+article[id] {
+  scroll-margin-top: 84px;
+}
+
+html.dark,
+html[data-theme="dark"] {
+  color-scheme: dark;
+}
+
+/* Global Sleek Rounded Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background-color: var(--rule-strong);
+  border-radius: 999px;
+  border: 2px solid transparent;
+  background-clip: content-box;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background-color: var(--accent-display);
+}
+
+body {
+  margin: 0;
+  background-color: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-weight: 400;
+  font-size: var(--step-0);
+  line-height: 1.62;
+
+  /* Optical Crisp Vector Typography */
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  font-optical-sizing: auto;
+
+  overflow-x: clip;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+:root.dark body {
+  font-weight: 420;
+}
+
+/* GPU-Composited Fixed Ambient Light Stage */
+.atelier-ambient-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image:
+    radial-gradient(1000px 640px at 14% -4%, var(--bg-glow-1), transparent 62%),
+    radial-gradient(900px 580px at 88% 8%, var(--bg-glow-2), transparent 64%);
+  transform: translate3d(0, 0, 0);
+}
+
+/* Subtle Architectural Drafting Grid */
+.atelier-grid-bg {
+  background-image:
+    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+  background-size: 84px 84px;
+}
+
+/* Crextio-Style Diagonal Hatched Progress Bar Pattern */
+.hatched-track {
+  background-image: repeating-linear-gradient(
+    -55deg,
+    transparent,
+    transparent 6px,
+    var(--rule) 6px,
+    var(--rule) 10px
+  );
+}
+
+/* Elevated Bento Surface Utility */
+.bento-card {
+  background-color: var(--surface);
+  border: 1px solid var(--rule);
+  border-radius: var(--r);
+  box-shadow: var(--shadow-bento);
+}
+
+h1, h2, h3, h4, h5, h6 {
+  margin: 0;
+  text-wrap: balance;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent-display);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+::selection {
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+
+/* Cohesive Sculpted Display Typography */
+.font-display {
+  font-family: var(--font-display);
+  font-weight: 700;
+  letter-spacing: -0.028em;
+  font-variation-settings: "opsz" 64, "wdth" 100;
+  text-rendering: geometricPrecision;
+}
+
+.font-display-light {
+  font-family: var(--font-display);
+  font-weight: 500;
+  letter-spacing: -0.03em;
+  font-variation-settings: "opsz" 72, "wdth" 100;
+  text-rendering: geometricPrecision;
+}
+
+/* Refined Editorial Serif Italic (optical baseline-matched weight 500) */
+.font-editorial-italic {
+  font-family: var(--font-editorial);
+  font-weight: 500;
+  font-style: italic;
+  letter-spacing: -0.012em;
+  padding-right: 0.08em;
+  display: inline-block;
+  vertical-align: baseline;
+  font-variation-settings: "opsz" 72, "SOFT" 20, "WONK" 0;
+}
+
+.font-mono-label {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  line-height: 1.4;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  font-weight: 500;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Editorial Container */
+.atelier-wrap {
+  width: min(100% - 2 * var(--gut), var(--maxw));
+  margin-inline: auto;
+}
+
+/* Forward & Reverse Marquee Tracks (pure GPU translate3d) */
+@keyframes atelier-marquee {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes atelier-marquee-reverse {
+  from {
+    transform: translate3d(-50%, 0, 0);
+  }
+  to {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.animate-marquee {
+  animation: atelier-marquee 38s linear infinite;
+  will-change: transform;
+}
+
+.animate-marquee-reverse {
+  animation: atelier-marquee-reverse 44s linear infinite;
+  will-change: transform;
+}
+
+.marquee-pause:hover .animate-marquee,
+.marquee-pause:hover .animate-marquee-reverse {
+  animation-play-state: paused;
+}
+
+/* Reduced Motion Strict Compliance */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-marquee,
+  .animate-marquee-reverse {
+    animation: none;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    transition-delay: 0ms !important;
+  }
+}
+
+/* Skip to Content Accessibility Link */
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  z-index: 100;
+  background: var(--ink);
+  color: var(--paper);
+  padding: 12px 20px;
+  font-weight: 700;
+  font-size: 13px;
+}
+.skip-link:focus {
+  left: 16px;
+  top: 16px;
+}
+
+/* Custom Scrollbar for Desk Sub-Panels */
+.atelier-scroll::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+.atelier-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+.atelier-scroll::-webkit-scrollbar-thumb {
+  background: var(--rule-strong);
+  border-radius: 999px;
+}
+.atelier-scroll::-webkit-scrollbar-thumb:hover {
+  background: var(--accent-display);
+}
+aside .atelier-scroll::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.28);
+}
+aside .atelier-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.5);
+}

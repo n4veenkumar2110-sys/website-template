@@ -1,0 +1,6 @@
+{
+  "name": "ATELIER v5 — Northfield Studio",
+  "description": "Independent design studio showcase and ATELIER v5 visual page builder, CMS, and studio desk.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
